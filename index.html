@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clearoom — Know your space.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F6F4F1;
+    --dark: #3A3A3C;
+    --sage: #8BB5D8;
+    --sage-light: #C8DFF0;
+    --warm: #B0CBE7;
+    --border: rgba(58,58,60,0.09);
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 3rem;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(246,244,241,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+  }
+
+  .logo span {
+    color: var(--sage);
+  }
+
+  .nav-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    border: 1px solid var(--sage-light);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+  }
+
+  main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 3rem 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--dark);
+    margin-bottom: 2.5rem;
+    white-space: nowrap;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .sub {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    line-height: 1.7;
+    color: rgba(58,58,60,0.62);
+    max-width: 52ch;
+    margin-bottom: 3.5rem;
+    font-weight: 300;
+  }
+
+  .form-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 420px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(26,26,24,0.22);
+    border-radius: 4px;
+    overflow: hidden;
+    background: white;
+    transition: border-color 0.2s;
+  }
+
+  .input-row:focus-within {
+    border-color: var(--sage);
+  }
+
+  input[type="email"] {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 1rem 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--dark);
+    background: transparent;
+  }
+
+  input[type="email"]::placeholder {
+    color: rgba(26,26,24,0.38);
+  }
+
+  button {
+    border: none;
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  button:hover { background: var(--sage); }
+
+  .form-note {
+    font-size: 0.78rem;
+    color: rgba(26,26,24,0.42);
+    letter-spacing: 0.01em;
+  }
+
+  .success {
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--sage);
+    padding: 1rem 0;
+  }
+
+  .success-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .stats {
+    display: flex;
+    gap: 3.5rem;
+    margin-top: 5rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item {}
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(58,58,60,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .features-inline {
+    margin-top: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 680px;
+  }
+
+  .feature-row {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .feature-row:last-child { border-bottom: none; }
+
+  .feature-row:hover {
+    background: rgba(139,181,216,0.06);
+  }
+
+  .feature-num-inline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.85rem;
+    color: var(--dark);
+    padding-top: 2px;
+  }
+
+  .feature-content {}
+
+  .feature-title-inline {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--sage);
+    margin-bottom: 0.25rem;
+  }
+
+  .feature-desc-inline {
+    font-size: 0.85rem;
+    color: rgba(58,58,60,0.55);
+    line-height: 1.6;
+  }
+
+  .deco {
+    position: fixed;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(139,181,216,0.22) 0%, rgba(139,181,216,0.06) 60%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .deco2 {
+    position: fixed;
+    left: -120px;
+    bottom: -80px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 60% 60%, rgba(176,203,231,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin: 0 3rem 5rem;
+    max-width: 1040px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .feature {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+  }
+
+  .feature-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.85rem;
+    color: var(--sage-light);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.04em;
+  }
+
+  .feature-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .feature-desc {
+    font-size: 0.88rem;
+    color: rgba(26,26,24,0.55);
+    line-height: 1.65;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: rgba(26,26,24,0.35);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.5rem 1.5rem; }
+    main { padding: 8rem 1.5rem 4rem; }
+    .stats { gap: 2rem; flex-wrap: wrap; }
+    .features { grid-template-columns: 1fr; margin: 0 1.5rem 3rem; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.25s; }
+  .fade-in:nth-child(3) { animation-delay: 0.4s; }
+  .fade-in:nth-child(4) { animation-delay: 0.55s; }
+  .fade-in:nth-child(5) { animation-delay: 0.7s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="deco"></div>
+<div class="deco2"></div>
+
+<nav>
+  <div class="logo">clear<span>oom</span></div>
+  <div class="nav-tag">Early Access</div>
+</nav>
+
+<main>
+  <div class="eyebrow fade-in">For Airbnb & Short-Term Rental Hosts</div>
+  <h1 class="fade-in">Know your space.<br><em>Before your guest does.</em></h1>
+  <p class="sub fade-in">Clearoom is a small sensor in your space — monitor odor and air quality in real time to protect your ratings and prevent disputes.</p>
+
+  <div class="form-wrap fade-in">
+    <a href="https://tally.so/r/9qElp5" target="_blank" style="display:inline-block;background:var(--dark);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:500;letter-spacing:0.04em;padding:1rem 2.5rem;border-radius:4px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='#8BB5D8'" onmouseout="this.style.background='#3A3A3C'">Join the Waitlist →</a>
+    <p class="form-note" style="margin-top:0.75rem">No spam. Unsubscribe anytime.</p>
+  </div>
+
+  <div class="stats fade-in">
+    <div class="stat-item">
+      <div class="stat-label">Ratings protected</div>
+      <div class="stat-num">4.9★</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Refund protection</div>
+      <div class="stat-num">72hr</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Air monitoring</div>
+      <div class="stat-num">24/7</div>
+    </div>
+  </div>
+
+  <div class="features-inline fade-in">
+    <div class="feature-row">
+      <div class="feature-num-inline">01</div>
+      <div class="feature-content">
+        <div class="feature-title-inline">Before check-in</div>
+        <div class="feature-desc-inline">Get an objective odor score before every guest arrives — confirm your space is fresh and guest-ready. Set your air quality standards for every stay.</div>
+      </div>
+    </div>
+    <div class="feature-row">
+      <div class="feature-num-inline">02</div>
+      <div class="feature-content">
+        <div class="feature-title-inline">During the stay</div>
+        <div class="feature-desc-inline">Get notified the moment something changes — smoke, strong food, or unusual odors detected in real time.</div>
+      </div>
+    </div>
+    <div class="feature-row">
+      <div class="feature-num-inline">03</div>
+      <div class="feature-content">
+        <div class="feature-title-inline">After checkout</div>
+        <div class="feature-desc-inline">See what changed after your guest left. Once cleaned, compare against your standards — and know for certain your space is ready for the next guest.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+
+<footer>© 2026 Clearoom — Built for hosts who care about every detail.</footer>
+
+<script>
+function handleSubmit() {
+  const email = document.getElementById('emailInput').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailInput').style.borderColor = 'red';
+    return;
+  }
+  document.getElementById('inputRow').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'flex';
+}
+
+document.getElementById('emailInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') handleSubmit();
+});
+</script>
+
+</body>
+</html>
