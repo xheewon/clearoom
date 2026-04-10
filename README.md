@@ -1,14 +1,51 @@
-## 🌿 Clearoom
-Indoor air quality &amp; odor monitoring solution for accommodation hosts
-숙소 호스트를 위한 실내 공기질 & 냄새 모니터링 솔루션
+# 🌿 Clearoom
+ 
+> "Know your space. Before your guest does."
+ 
+An odor-specialized indoor air quality monitoring solution for accommodation hosts.
+ 
+---
+ 
+## Problem
+ 
+Every time a guest checks out, hosts rely on nothing but their own nose to assess the space.
+ 
+- Hosts are already adapted to their own space's smell — they can't detect what guests notice immediately
+- There's no objective way to confirm whether a cleaning actually removed the odor
+- Guests experience everything the moment they walk in — before the host even knows there's an issue
+ 
+The result:
+- Bad first impression → lower ratings → fewer bookings
+- Odor complaint → refund issued with no way to dispute it
+ 
+**Poor odor management costs ratings. Lower ratings cost revenue.**
+ 
+---
+ 
+## Solution
+ 
+A small sensor in your space that objectively measures odor and air quality. By recording data before, during, and after each stay, hosts can protect their ratings and prevent disputes.
+ 
+```
+Before check-in  → Confirm space is guest-ready (set your air quality standard)
+During the stay  → Real-time monitoring + alerts for unusual odor changes
+After checkout   → Detect what changed (smoke, food, body odor)
+After cleaning   → Confirm your standard is restored before the next guest
+```
+ 
+---
+ 
+## Target (Expansion Order)
+ 
+1. Airbnb hosts — ratings directly impact income, fastest to validate
+2. Hotel & pension operators
+3. Cafés & office spaces
+ 
+---
 
-## 문제
-- 게스트 냄새 컴플레인 → 에어비앤비 일방적 환불
-- 호스트가 냄새를 객관적으로 증명할 수단 없음
-- 탈취제/업체 호출은 사후 대응일 뿐
+## Positioning
+ 
+> "Odor management = Rating management = Revenue"
 
-## 솔루션
-센서 + AI로 실내 냄새를 객관적으로 측정, 데이터로 분쟁 방어
+--- 
 
-## 타겟
-에어비앤비 및 숙소 운영 호스트
